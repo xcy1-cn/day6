@@ -9,11 +9,11 @@ const router = new VueRouter({
   routes: [
     { path: '/home', component: Home },
     //$route.params.words 来获取动态的请求参数
-    // { path: '/search/:words', component: Search },
-    {
-      path: '/search',
-      component: Search
-    },
+    { path: '/search/:words?', component: Search },
+    // {
+    //   path: '/search',
+    //   component: Search
+    // },
   ]
 })
 
