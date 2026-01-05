@@ -2,9 +2,9 @@
   <div class="home">
     <div class="logo-box"></div>
     <div class="search-box">
-      <input type="text">
+      <input type="text" v-model="inp" @keyup.enter="goSearch">
       <!-- 点击按钮跳转页面： path / name -->
-      <button @click="goSearch">搜索一下</button>
+      <button @click="goSearch" >搜索一下</button>
     </div>
     <div class="hot-link">
       热门搜索：
@@ -20,6 +20,11 @@
 
 <script>
 export default {
+  data(){
+    return {
+      inp: ''
+    }
+  },
   name: 'FindMusic',
   methods:{
     goSearch(){
@@ -31,8 +36,25 @@ export default {
       // )
 
       //name 跳转 长路径名时推荐
+      // this.$router.push({
+      //   name: 'search'
+      // })
+
+      //query 传递参数 ?
+      // this.$router.push(`/search?key=${this.inp}`)
+      // this.$router.push({
+      //   path: '/search',
+      //   query:{
+      //     key: this.inp
+      //   }
+      // })
+
+      //params 传递参数 /
       this.$router.push({
-        name: 'search'
+        name: 'search',
+        params:{
+          words: this.inp
+        }
       })
     }
   }
