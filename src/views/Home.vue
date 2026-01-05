@@ -3,7 +3,8 @@
     <div class="logo-box"></div>
     <div class="search-box">
       <input type="text">
-      <button>搜索一下</button>
+      <!-- 点击按钮跳转页面： path / name -->
+      <button @click="goSearch">搜索一下</button>
     </div>
     <div class="hot-link">
       热门搜索：
@@ -19,7 +20,22 @@
 
 <script>
 export default {
-  name: 'FindMusic'
+  name: 'FindMusic',
+  methods:{
+    goSearch(){
+      //path 简写
+      // this.$router.push('/search')
+      //path 完整写法
+      // this.$router.push(
+      //   {path: ' /search '}
+      // )
+
+      //name 跳转 长路径名时推荐
+      this.$router.push({
+        name: 'search'
+      })
+    }
+  }
 }
 </script>
 

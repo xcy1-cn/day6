@@ -16,6 +16,7 @@ const router = new VueRouter({
     },
     //$route.params.words 来获取动态的请求参数
     {
+      name: 'search',
       path: '/search/:words?',
       component: Search
     },
