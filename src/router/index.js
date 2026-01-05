@@ -7,6 +7,9 @@ Vue.use(VueRouter) // VueRouter插件初始化
 
 // 创建了一个路由对象
 const router = new VueRouter({
+  // vue路由-模式设置，隐藏默认的/#，只展示写入的路径名， mode： hash（default）/ history（useful）
+  // 配置history时要提示一下后台服务器
+  mode: 'history',
   routes: [{
       path: '/home',
       component: Home
